@@ -1,180 +1,114 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
+import en from './content/en.portfolio.json'
+import de from './content/de.portfolio.json'
+import projects from './content/projects.json'
 import './App.css'
-import { CommandNavigator } from './components/CommandNavigator'
-import { CommandOutput } from './components/CommandOutput'
-import { ContactPanel } from './components/ContactPanel'
-import { ProjectsGrid } from './components/ProjectsGrid'
-import { ShellFrame } from './components/ShellFrame'
-import { TerminalLogo } from './components/TerminalLogo'
-import { DEFAULT_LOCALE, getPortfolioContent, resolveLocale } from './lib/getPortfolioContent'
 
-const SECRET_LOGO_TAPS = 5
-const LANGUAGE_STORAGE_KEY = 'portfolio-language'
-const LANGUAGE_CODES = ['en', 'de']
+const languages = { en, de }
+const storageKey = 'portfolio-language'
+const featured = projects.filter(project => project.image)
+const archive = projects.filter(project => !project.image)
+const interactiveSite = 'https://dinervc.ch/'
 
-function getInitialLocale() {
-  if (typeof window === 'undefined') {
-    return DEFAULT_LOCALE
-  }
-
+function initialLanguage() {
   try {
-    const storedLocale = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
-    if (storedLocale) {
-      return resolveLocale(storedLocale)
-    }
+    const stored = localStorage.getItem(storageKey)
+    if (Object.hasOwn(languages, stored)) return stored
   } catch {
-    // Ignore localStorage access issues.
+    // The site still works without persistent storage.
   }
-
-  const browserLocale = window.navigator.language || window.navigator.languages?.[0] || ''
-  return resolveLocale(browserLocale)
+  return navigator.language.startsWith('de') ? 'de' : 'en'
 }
 
-function App() {
-  const [locale, setLocale] = useState(getInitialLocale)
-  const content = useMemo(() => getPortfolioContent(locale), [locale])
-  const initialCommandId = content.commands[0]?.id || content.commands[0]?.command || ''
-  const [activeCommandId, setActiveCommandId] = useState(initialCommandId)
-  const [logoTapCount, setLogoTapCount] = useState(0)
-
-  const resolvedActiveCommandId = content.commands.some(
-    (item) => (item.id || item.command) === activeCommandId,
+function Project({ project, copy }) {
+  const { name, description } = copy.projectCopy[project.id]
+  return (
+    <article id={project.id}>
+      {project.image && (
+        <img src={`/project-images/${project.image}`} width="800" height="500" alt="" loading="lazy" />
+      )}
+      <div className="details">
+        <h3>{name}</h3>
+        <p>{description}</p>
+        <small>{[project.year, ...project.stack].filter(Boolean).join(' · ')}</small>
+        {project.code && <a href={project.code}>{copy.source} ↗</a>}
+        {project.id === 'motekit' && <a href={interactiveSite}>{copy.explore} ↗</a>}
+      </div>
+    </article>
   )
-    ? activeCommandId
-    : content.commands[0]?.id || content.commands[0]?.command || ''
+}
 
-  const activeEntry =
-    content.commands.find((item) => (item.id || item.command) === resolvedActiveCommandId) ??
-    content.commands[0]
-
-  const fallbackHandle = content.ui?.prompt?.fallbackHandle || ''
-  const promptHost = content.ui?.prompt?.host || ''
-  const promptHandle = content.profile.handle || fallbackHandle
-  const prompt = promptHost ? `${promptHandle}@${promptHost}` : promptHandle
-  const isLogoStoryOpen = logoTapCount >= SECRET_LOGO_TAPS
+export default function App() {
+  const [language, setLanguage] = useState(initialLanguage)
+  const copy = languages[language]
 
   useEffect(() => {
-    document.documentElement.lang = content.locale || locale
-
+    document.documentElement.lang = language
+    document.title = `Adrian Petrovic · ${copy.role}`
+    document.querySelector('meta[name="description"]').content = copy.intro
     try {
-      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, content.locale || locale)
+      localStorage.setItem(storageKey, language)
     } catch {
-      // Ignore localStorage access issues.
+      // A storage restriction should only affect the next visit.
     }
-  }, [content.locale, locale])
-
-  const onLogoSecretClick = () => {
-    if (isLogoStoryOpen) {
-      setLogoTapCount(0)
-      return
-    }
-
-    setLogoTapCount((value) => Math.min(value + 1, SECRET_LOGO_TAPS))
-  }
-
-  const languageSwitcher = content.ui?.languageSwitcher || {}
-  const commandNavigatorUi = content.ui?.commandNavigator || {}
-  const logoUi = content.ui?.logo || {}
-  const logoStory = content.ui?.logoStory || {}
-  const shellFrameUi = content.ui?.shellFrame || {}
-  const projectLabels = content.ui?.projects || {}
+  }, [language, copy])
 
   return (
-    <div className="terminal-page">
-      <div className="language-switcher" role="group" aria-label={languageSwitcher.ariaLabel}>
-        {LANGUAGE_CODES.map((code) => {
-          const label = code === 'en' ? languageSwitcher.enLabel : languageSwitcher.deLabel
-          const isActive = content.locale === code
-
-          return (
-            <button
-              key={code}
-              type="button"
-              className={`language-switcher__button ${isActive ? 'is-active' : ''}`}
-              aria-pressed={isActive}
-              onClick={() => setLocale(code)}
-            >
-              {label || code.toUpperCase()}
+    <>
+      <header>
+        <a className="name" href="#top">Adrian Petrovic</a>
+        <nav>
+          <a href="#work">{copy.work}</a>
+          <a href="#contact">{copy.contact}</a>
+        </nav>
+        <div role="group" aria-label={copy.language}>
+          {Object.keys(languages).map(code => (
+            <button key={code} type="button" aria-pressed={language === code} onClick={() => setLanguage(code)}>
+              {code.toUpperCase()}
             </button>
-          )
-        })}
-      </div>
-
-      <main className="terminal-layout">
-        <header className="hero">
-          <div className="hero__content">
-            <p className="hero__role">{content.profile.role}</p>
-            <h1>{content.profile.name}</h1>
-            <p className="hero__tagline">{content.profile.tagline}</p>
-            <p className="hero__meta">
-              <span>{content.profile.location}</span>
-              <span className="hero__meta-sep" aria-hidden="true">
-                ·
-              </span>
-              <span className="hero__availability">{content.profile.availability}</span>
-            </p>
-          </div>
-
-          <div className={`hero__logo ${isLogoStoryOpen ? 'is-story-open' : ''}`}>
-            <button
-              type="button"
-              className={`hero-logo-secret ${isLogoStoryOpen ? 'is-revealed' : ''}`}
-              aria-label={isLogoStoryOpen ? logoStory.hideAriaLabel : logoStory.openAriaLabel}
-              onClick={onLogoSecretClick}
-            >
-              <div className="hero-logo-secret__inner">
-                <div className="hero-logo-secret__face hero-logo-secret__face--front">
-                  <TerminalLogo ariaLabel={logoUi.ariaLabel} params={logoUi.params} />
-                </div>
-                <div className="hero-logo-secret__face hero-logo-secret__face--back">
-                  <span className="hero-logo-secret__title">{logoStory.title}</span>
-                  <span className="hero-logo-secret__body">{logoStory.body}</span>
-                </div>
-              </div>
-            </button>
-          </div>
-        </header>
-
-        <ShellFrame title={content.shell.title} ui={shellFrameUi}>
-          <div className="boot-sequence">
-            {content.shell.welcome?.map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-
-          <div className="shell-grid">
-            <CommandNavigator
-              prompt={prompt}
-              commands={content.commands}
-              activeCommandId={resolvedActiveCommandId}
-              onSelect={setActiveCommandId}
-              ariaLabel={commandNavigatorUi.ariaLabel}
-              helpCommand={commandNavigatorUi.helpCommand}
-            />
-            <CommandOutput prompt={prompt} entry={activeEntry} />
-          </div>
-        </ShellFrame>
-
-        <div className="page-section">
-          <ShellFrame title={content.projectsSection.titleCommand} ui={shellFrameUi}>
-            <ProjectsGrid
-              description={content.projectsSection.description}
-              projects={content.projects}
-              labels={projectLabels}
-            />
-          </ShellFrame>
+          ))}
         </div>
-
-        <div className="page-section">
-          <ShellFrame title={content.contactSection.titleCommand} ui={shellFrameUi}>
-            <ContactPanel note={content.contactSection.note} contacts={content.contact} />
-          </ShellFrame>
-        </div>
-
-        <footer className="footer-note">{content.footer}</footer>
+      </header>
+      <main>
+        <section className="hero">
+          <div>
+            <small>{copy.role} · {copy.location}</small>
+            <h1>Adrian<br />Petrovic</h1>
+            <p>{copy.intro}</p>
+            <div className="actions">
+              <a href="#work">{copy.selected} ↓</a>
+              <a href="mailto:adrian@dinervc.ch">{copy.contact} ↗</a>
+            </div>
+          </div>
+          <figure>
+            <img src="/filament.jpg" width="1200" height="750" alt="" fetchPriority="high" />
+            <figcaption><a href="#motekit">MoteKit / Lissajous ↘</a></figcaption>
+          </figure>
+        </section>
+        <section id="work">
+          <h2>{copy.selected}</h2>
+          <div className="featured">
+            {featured.map(project => <Project key={project.id} project={project} copy={copy} />)}
+          </div>
+          <div className="list">
+            {archive.slice(0, 5).map(project => <Project key={project.id} project={project} copy={copy} />)}
+            <details>
+              <summary>{copy.more} ({archive.length - 5})</summary>
+              {archive.slice(5).map(project => <Project key={project.id} project={project} copy={copy} />)}
+            </details>
+          </div>
+        </section>
+        <section className="about">
+          <h2>{copy.about}</h2>
+          <p>{copy.background}</p>
+        </section>
       </main>
-    </div>
+      <footer id="contact">
+        <h2>{copy.contact}</h2>
+        <a href="mailto:adrian@dinervc.ch">adrian@dinervc.ch ↗</a>
+        <a href="https://github.com/Dinervc">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/adrianpetrovic">LinkedIn ↗</a>
+      </footer>
+    </>
   )
 }
-
-export default App
