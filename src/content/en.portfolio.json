@@ -1,200 +1,48 @@
 {
-  "locale": "en",
-  "ui": {
-    "prompt": {
-      "fallbackHandle": "user",
-      "host": "portfolio"
-    },
-    "languageSwitcher": {
-      "ariaLabel": "Select language",
-      "enLabel": "EN",
-      "deLabel": "DE"
-    },
-    "commandNavigator": {
-      "ariaLabel": "Shell commands",
-      "helpCommand": "help"
-    },
-    "logo": {
-      "ariaLabel": "AP terminal emblem",
-      "params": {
-        "orbits": [2, 8, 3],
-        "surfacePreset": "silver"
-      }
-    },
-    "logoStory": {
-      "openAriaLabel": "Open logo story",
-      "hideAriaLabel": "Hide logo story",
-      "title": "The mark",
-      "body": "My initials, set inside aluminium's 2-8-3 electron shells — element 13: light, durable, precise. That's the bar for the things I build."
-    },
-    "shellFrame": {
-      "statusLive": "LIVE",
-      "statusMinimized": "MIN",
-      "statusPopup": "POP",
-      "closePopupAriaLabel": "Close popup view",
-      "closeSectionAriaLabel": "Close section",
-      "expandSectionAriaLabel": "Expand section",
-      "minimizeSectionAriaLabel": "Minimize section",
-      "openPopupAriaLabel": "Open popup mode",
-      "exitPopupAriaLabel": "Exit popup mode",
-      "redMessages": [
-        "kill: operation not permitted",
-        "kill -9: operation not permitted",
-        "process is immortal",
-        "ok, you can stop now"
-      ]
-    },
-    "projects": {
-      "openLabel": "Open project",
-      "codeLabel": "View code",
-      "privateLabel": "Private / Confidential"
-    }
-  },
-  "profile": {
-    "name": "Adrian Petrovic",
-    "handle": "dinervc",
-    "role": "Computer Scientist & Full-Stack Developer",
-    "location": "Sarganserland, CH",
-    "availability": "Open to work",
-    "tagline": "A passionate computer scientist based in Switzerland, focused on efficient software and modern product thinking."
-  },
-  "shell": {
-    "title": "portfolio.sh",
-    "welcome": [
-      "Booting profile runtime...done.",
-      "Select a command to inspect profile, skills, and project work."
-    ]
-  },
-  "commands": [
-    {
-      "id": "identity",
-      "command": "whoami",
-      "label": "Identity",
-      "description": "Quick background and motivation.",
-      "output": [
-        "Computer Science EFZ + Passerelle.",
-        "Long-term goal: complete higher education at ETH Zurich and work as a software engineer. Potential AI-/ML-specialisation.",
-        "I enjoy building, breaking, and reimagining technology across software and hardware."
-      ],
-      "tags": [
-        "Full-Stack",
-        "Computer Science",
-        "Entrepreneurial",
-        "Security Mindset"
-      ],
-      "cta": {
-        "label": "View LinkedIn",
-        "href": "https://www.linkedin.com/in/adrianpetrovic"
-      }
-    },
-    {
-      "id": "core-stack",
-      "command": "skills --all",
-      "label": "Core Stack",
-      "description": "Current toolset and study focus.",
-      "output": [
-        "Core skills: Python, JavaScript (+TS), Swift, Java",
-        "Relevant frameworks: Tkinter, React, Swift UIKit, etc.",
-        "Currently learning: Python.",
-        "I prioritize robust architecture and practical delivery."
-      ],
-      "tags": [
-        "Python",
-        "JavaScript (+TS)",
-        "Swift",
-        "Java"
-      ]
-    },
-    {
-      "id": "career-journey",
-      "command": "career --timeline",
-      "label": "Career Journey",
-      "description": "Selected milestones.",
-      "output": [
-        "2021-08: Started computer science education.",
-        "2023-08: Won Hack United with Reflectory.",
-        "2024-08: Started internship at Staubli AG.",
-        "2025-07: Finished computer science apprenticeship.",
-        "2024-08: Continued employment with 40% at Staeubli AG.",
-        "2026-02: Passed Passerelle exam.",
-        "2026-04: Military recruitment (RS expected in 2026)."
-      ],
-      "tags": [
-        "Education",
-        "Internship",
-        "Hackathon"
-      ]
-    },
-    {
-      "id": "project-highlights",
-      "command": "projects --highlights",
-      "label": "Project Highlights",
-      "description": "A few notable projects from my portfolio.",
-      "output": [
-        "HilRes: strong technical depth in HIL resource management with TDD.",
-        "MessageLogger: showcases recent Python GUI work with many features and polish.",
-        "RegBankSight: first Python GUI project, evolved from a simple register viewer into a comprehensive tool with many features and polish.",
-        "Projects below are ordered by proudness score (highest first) and then alphabetically."
-      ],
-      "tags": [
-        "HilRes",
-        "MessageLogger",
-        "RegBankSight"
-      ]
-    },
-    {
-      "id": "contact",
-      "command": "contact --open",
-      "label": "Contact",
-      "description": "Public channels.",
-      "output": [
-        "Email: adrian@dinervc.ch",
-        "LinkedIn: linkedin.com/in/adrianpetrovic",
-        "GitHub: github.com/Dinervc"
-      ],
-      "tags": [
-        "Email",
-        "LinkedIn",
-        "GitHub"
-      ]
-    }
-  ],
-  "projectsSection": {
-    "titleCommand": "ls projects/",
-    "description": "Projects spanning apprenticeship work, hackathons, and side builds."
-  },
+  "role": "Software engineer",
+  "location": "Sarganserland, Switzerland",
+  "intro": "I build software for industrial test benches at Stäubli. Outside work I make graphics tools and Mac apps.",
+  "work": "Projects",
+  "selected": "Selected work",
+  "more": "More projects",
+  "contact": "Contact",
+  "language": "Language",
+  "source": "Source code",
+  "explore": "Interactive portfolio",
+  "about": "About me",
+  "background": "I trained in application development and joined Stäubli as an intern in 2024. I passed the Passerelle in 2026 and plan to study computer science at ETH Zürich.",
   "projectCopy": {
     "hilres": {
-      "name": "IPA/LAP: HilRes (Grade 5.5)",
-      "description": "Python module for managing Hardware-In-the-Loop resources to run tests in parallel with an extensible architecture and TDD workflow."
+      "name": "HilRes",
+      "description": "My apprenticeship project at Stäubli. It manages access to shared hardware on test benches."
     },
     "portfolio-website": {
-      "name": "New Portfolio Website",
-      "description": "This portfolio website with a terminal-inspired interface, animated custom logo system, and structured content architecture."
+      "name": "Portfolio",
+      "description": "The bilingual React site you are reading."
     },
     "idpa-staubli-chatgpt": {
-      "name": "IDPA - Staubli ChatGPT (Grade 5.5)",
-      "description": "Interdisciplinary apprenticeship project analyzing Staubli's in-house chatbot via interviews, surveys, and usage data to produce recommendations."
+      "name": "Stäubli ChatGPT",
+      "description": "A study of how employees used an internal chatbot, based on interviews, surveys and usage data."
     },
     "regbanksight": {
       "name": "RegBankSight",
-      "description": "Application to visualize FPGA register banks in a tree structure with UART-based read/write access down to field level."
+      "description": "A tree view for inspecting FPGA registers and reading or changing individual fields over UART."
     },
     "circleviz": {
       "name": "CircleViz",
-      "description": "Python script that generates circle comparison diagrams inspired by popular AI model visual benchmarks."
+      "description": "A Python script that compares values by drawing circles with proportional areas."
     },
     "ai-arcade": {
       "name": "AI Arcade",
-      "description": "Platform for AI-generated games with a library of 16 experiences ranging from simple skill games to complex 3D gameplay."
+      "description": "A browser collection of 16 small games built with AI."
     },
     "sharctestrunner": {
-      "name": "SharcTestRunner",
-      "description": "Model-based test execution framework for HIL systems, including model import, Python conversion, execution, and issue reporting."
+      "name": "Test Runner",
+      "description": "Converts test models to Python and runs them against hardware on an industrial test bench."
     },
     "tiktaktoe": {
-      "name": "TikTakToe (Grade 5.5)",
-      "description": "TikTok-style social media clone built during apprenticeship with Swift and Firebase as a proof of full-featured mobile delivery."
+      "name": "TikTakToe",
+      "description": "A short video feed built with Swift and Firebase during my apprenticeship."
     },
     "cool-encryption-tool": {
       "name": "Cool Encryption Tool",
@@ -202,27 +50,27 @@
     },
     "dinervc-lab": {
       "name": "Dinervc Lab",
-      "description": "Portfolio experiment in Vue.js that demonstrated adaptability and quick learning in an unfamiliar framework."
+      "description": "An earlier version of my portfolio, built with Vue."
     },
     "viewpeakclips": {
       "name": "ViewPeakClips",
-      "description": "Tool for splitting long videos into social-ready clips with management and upload workflows."
+      "description": "Splits long videos into short clips and organises them for upload."
     },
     "reflectory": {
-      "name": "Reflectory (Hackathon Winner)",
-      "description": "AI-powered mental health app built from scratch over one weekend, winning Best Solo Hack at Hack United 2023."
+      "name": "Reflectory",
+      "description": "A journaling app I made over a weekend. It won Best Solo Hack at Hack United in 2023."
     },
     "dice-dash": {
       "name": "Dice Dash",
-      "description": "Pig Dice-inspired browser game with multiplayer mode, strong AI opponent, custom settings, and immersive audio."
+      "description": "A browser dice game for two players or one player against the computer."
     },
     "webglide": {
       "name": "Webglide",
-      "description": "Prompt-driven website generation concept created for startup exploration and school presentation work."
+      "description": "A school prototype that generates a website from a written brief."
     },
     "slitherscript": {
       "name": "SlitherScript",
-      "description": "Snake game variant with power-ups, dynamic walls, and tunable difficulty for varied gameplay sessions."
+      "description": "A browser game with moving walls and adjustable difficulty."
     },
     "demmin-reading-journal": {
       "name": "Die Gespenster von Demmin Reading Journal",
@@ -230,29 +78,15 @@
     },
     "messagelogger": {
       "name": "MessageLogger",
-      "description": "Desktop app to visualize machine command logs as sequence diagrams, timing diagrams with message relations for pattern discovery, or sortable tables. With in-app log fetching from custom Staubli hardware via an internally generated Python commands interface."
-    }
-  },
-  "contactSection": {
-    "titleCommand": "cat contact.json",
-    "note": "Feel free to reach out through any channel below."
-  },
-  "contact": [
-    {
-      "label": "email",
-      "value": "adrian@dinervc.ch",
-      "href": "mailto:adrian@dinervc.ch"
+      "description": "Turns machine logs into sequence and timing diagrams so engineers can trace which command came first."
     },
-    {
-      "label": "github",
-      "value": "github.com/Dinervc",
-      "href": "https://github.com/Dinervc"
+    "motekit": {
+      "name": "MoteKit",
+      "description": "A particle engine for Swift apps and the web. A single field of moving points can become a galaxy, a line of text or a photograph. It also draws my interactive portfolio."
     },
-    {
-      "label": "linkedin",
-      "value": "linkedin.com/in/adrianpetrovic",
-      "href": "https://www.linkedin.com/in/adrianpetrovic"
+    "horizon": {
+      "name": "Horizon",
+      "description": "A wallpaper editor and screen saver for macOS. Start with a scene, change its lighting and move layers of text, images and particles around the desktop."
     }
-  ],
-  "footer": "Built with React + Vite."
+  }
 }

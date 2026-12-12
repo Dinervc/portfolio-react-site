@@ -1,0 +1,17 @@
+/* Shared foundations. Import before component styles. */
+:root {
+  color-scheme: dark;
+  --ink: #030405;
+  --surface: #15161c;
+  --fg: #f2f2f6;
+  --fg-2: #b6b7c4;
+  --fg-3: #9395a5;
+  --line: rgb(255 255 255 / 0.14);
+  --line-strong: rgb(255 255 255 / 0.3);
+  --accent: #b6a5ff;
+  --radius: 10px;
+  --gutter: clamp(20px, 3.4vw, 52px);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+}
