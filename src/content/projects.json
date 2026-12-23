@@ -104,13 +104,12 @@
     ]
   },
   {
-    "id": "slitherscript",
-    "year": "2023",
+    "id": "yarnaconda",
+    "year": "2026",
     "stack": [
-      "JavaScript",
+      "Godot",
       "Game Dev"
-    ],
-    "code": "https://github.com/Dinervc/SlitherScript"
+    ]
   },
   {
     "id": "idpa-staubli-chatgpt",

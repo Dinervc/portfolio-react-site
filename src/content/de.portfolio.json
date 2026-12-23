@@ -68,9 +68,9 @@
       "name": "Webglide",
       "description": "Ein Schulprojekt, das aus einer kurzen Beschreibung eine Website erstellt."
     },
-    "slitherscript": {
-      "name": "SlitherScript",
-      "description": "Ein Browserspiel mit beweglichen Wänden und einstellbarem Schwierigkeitsgrad."
+    "yarnaconda": {
+      "name": "Yarnaconda",
+      "description": "Ein Snake-Spiel auf einem Tischtuch. Die Schlange ist gestrickt, und mit ihrem Schwanz flickst du das Loch im Tuch."
     },
     "demmin-reading-journal": {
       "name": "Die Gespenster von Demmin Lesejournal",
